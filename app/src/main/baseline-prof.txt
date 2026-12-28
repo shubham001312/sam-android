@@ -1,0 +1,89 @@
+# What Android translates to machine code right after SAM is installed, so the first days are as smooth as later ones.
+# H: used all the time. S: needed while SAM opens. P: used right after that. The libraries of Compose bring their own list.
+
+# Opening: the app, saved values, the internet, the first page
+HSPLin/imutechz/sam/App;->**(**)**
+HSPLin/imutechz/sam/Start;->**(**)**
+HSPLin/imutechz/sam/Start$**;->**(**)**
+HSPLin/imutechz/sam/StartKt;->**(**)**
+HSPLin/imutechz/sam/Opening;->**(**)**
+HSPLin/imutechz/sam/Opening$**;->**(**)**
+HSPLin/imutechz/sam/ComposableSingletons**;->**(**)**
+HSPLin/imutechz/sam/core/Store;->**(**)**
+HSPLin/imutechz/sam/core/Store$**;->**(**)**
+HSPLin/imutechz/sam/core/StoreKt;->**(**)**
+HSPLin/imutechz/sam/core/Item;->**(**)**
+HSPLin/imutechz/sam/core/Item$**;->**(**)**
+HSPLin/imutechz/sam/core/ItemKt;->**(**)**
+HSPLin/imutechz/sam/core/Net;->**(**)**
+HSPLin/imutechz/sam/core/Net$**;->**(**)**
+HSPLin/imutechz/sam/core/Me;->**(**)**
+HSPLin/imutechz/sam/core/Person;->**(**)**
+HSPLin/imutechz/sam/core/Person$**;->**(**)**
+HSPLin/imutechz/sam/core/Section;->**(**)**
+HSPLin/imutechz/sam/core/Section$**;->**(**)**
+HSPLin/imutechz/sam/core/Page;->**(**)**
+HSPLin/imutechz/sam/core/Page$**;->**(**)**
+
+# The frame around every page, lists and covers, the player and its clock
+HSPLin/imutechz/sam/ui/**;->**(**)**
+HSPLin/imutechz/sam/play/**;->**(**)**
+HSPLin/imutechz/sam/me/Calm;->**(**)**
+HSPLin/imutechz/sam/me/Calm$**;->**(**)**
+
+# The pages people scroll
+HSPLin/imutechz/sam/music/HomePage**;->**(**)**
+HPLin/imutechz/sam/music/**;->**(**)**
+HPLin/imutechz/sam/learn/HomePage**;->**(**)**
+HPLin/imutechz/sam/learn/**;->**(**)**
+HPLin/imutechz/sam/feed/**;->**(**)**
+HPLin/imutechz/sam/chat/**;->**(**)**
+HPLin/imutechz/sam/piku/**;->**(**)**
+Lin/imutechz/sam/**;
+
+# Reading saved lists and answers, and the pictures: these bring no list of their own
+HSPLkotlinx/serialization/json/internal/**;->**(**)**
+HSPLkotlinx/serialization/json/Json;->**(**)**
+HSPLkotlinx/serialization/internal/**;->**(**)**
+HPLcoil3/compose/**;->**(**)**
+HPLcoil3/intercept/**;->**(**)**
+HPLcoil3/memory/**;->**(**)**
+HPLcoil3/request/**;->**(**)**
+HPLcoil3/decode/**;->**(**)**
+HPLandroidx/media3/common/SimpleBasePlayer**;->**(**)**
+
+# P alone is not translated, only H is
+HPLin/imutechz/sam/core/**;->**(**)**
+HPLin/imutechz/sam/me/**;->**(**)**
+
+# Page changes, sheets, switches, rings, icons, ripples
+HSPLandroidx/compose/animation/**;->**(**)**
+HPLandroidx/compose/material3/ModalBottomSheet**;->**(**)**
+HPLandroidx/compose/material3/Sheet**;->**(**)**
+HPLandroidx/compose/material3/internal/AnchoredDraggable**;->**(**)**
+HPLandroidx/compose/material3/internal/DraggableAnchors**;->**(**)**
+HPLandroidx/compose/material3/Switch**;->**(**)**
+HSPLandroidx/compose/material3/ProgressIndicator**;->**(**)**
+HSPLandroidx/compose/material3/pulltorefresh/**;->**(**)**
+HSPLandroidx/compose/material3/MaterialTheme**;->**(**)**
+HSPLandroidx/compose/material3/Icon**;->**(**)**
+HSPLandroidx/compose/material3/Text**;->**(**)**
+HSPLandroidx/compose/material3/Ripple**;->**(**)**
+HSPLandroidx/compose/material3/DelegatingThemeAwareRippleNode**;->**(**)**
+HSPLandroidx/compose/material/ripple/**;->**(**)**
+HSPLandroidx/compose/foundation/pager/**;->**(**)**
+HSPLandroidx/compose/ui/text/**;->**(**)**
+HSPLandroidx/compose/runtime/**;->**(**)**
+
+# What all of them stand on
+HSPLandroidx/collection/**;->**(**)**
+HSPLkotlinx/coroutines/**;->**(**)**
+HSPLkotlin/collections/**;->**(**)**
+HSPLkotlin/text/**;->**(**)**
+HSPLkotlin/sequences/**;->**(**)**
+HSPLkotlin/coroutines/**;->**(**)**
+HSPLkotlin/jvm/internal/**;->**(**)**
+HPLokio/**;->**(**)**
+HPLokhttp3/**;->**(**)**
+HPLandroidx/media3/common/**;->**(**)**
+HPLandroidx/media3/session/**;->**(**)**

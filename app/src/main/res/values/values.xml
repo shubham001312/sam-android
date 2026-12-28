@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="sky">#EAF1FB</color><color name="swirl">#6099D3</color>
+  <string name="music">Music</string><string name="shorts">Shorts</string>
+  <string name="player">Music player</string><string name="news">News from SAM</string><string name="friends">Friends</string><string name="reminders">Reminders</string>
+  <string name="like">Like</string><string name="unlike">Remove like</string><string name="shuffle">Shuffle</string>
+  <style name="Start" parent="Theme.SplashScreen">
+    <item name="windowSplashScreenBackground">@color/sky</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/opening</item>
+    <item name="windowSplashScreenAnimationDuration">1000</item>
+    <item name="postSplashScreenTheme">@style/Sam</item>
+  </style>
+  <!-- The start picture follows the look chosen in SAM, not the phone's day or night -->
+  <style name="Start.Light"><item name="windowSplashScreenBackground">#EAF1FB</item></style>
+  <style name="Start.Dark"><item name="windowSplashScreenBackground">#121116</item></style>
+  <style name="Sam" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/sky</item></style>
+</resources>

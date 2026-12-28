@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <!-- The player in the notification, and music with the screen off -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <!-- Asked for on the first page, so the phone does not stop the music to save battery -->
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+  <!-- The equaliser -->
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <!-- SAM puts its own new version in, so nobody has to look for the file -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"/>
+  <!-- Reminders come back after the phone restarts -->
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <!-- Saving a share card on Android 9 and older; later versions need nothing -->
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+  <queries>
+    <!-- Whether a card can go straight to them -->
+    <package android:name="com.whatsapp"/><package android:name="com.whatsapp.w4b"/><package android:name="com.instagram.android"/>
+    <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH"/></intent>
+    <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+    <intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent>
+    <intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https"/></intent>
+  </queries>
+  <uses-feature android:name="android.software.picture_in_picture" android:required="false"/>
+  <application android:name=".App" android:label="SAM" android:icon="@mipmap/icon" android:theme="@style/Start" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/keep_here" android:usesCleartextTraffic="false" android:supportsRtl="true" android:enableOnBackInvokedCallback="true" tools:targetApi="36">
+    <activity android:name=".Start" android:exported="true" android:launchMode="singleTask" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <!-- The way back from Google sign-in -->
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="samapp" android:host="signed"/></intent-filter>
+      <!-- Shared songs and playlists. The site says in .well-known/assetlinks.json that this app is its own. -->
+      <intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https" android:host="sam.example.com" android:pathPrefix="/s/"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+    </activity>
+    <service android:name=".play.PlayService" android:exported="true" android:foregroundServiceType="mediaPlayback" tools:ignore="ExportedService">
+      <intent-filter><action android:name="androidx.media3.session.MediaSessionService"/><action android:name="android.media.browse.MediaBrowserService"/></intent-filter>
+    </service>
+    <service android:name=".core.News" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE"/>
+    <service android:name=".core.Push" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT"/></intent-filter></service>
+    <!-- Hands one share card to the app the person picked -->
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.cards" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/cards"/></provider>
+    <!-- The project comes from code, and nothing about people is measured -->
+    <provider android:name="com.google.firebase.provider.FirebaseInitProvider" android:authorities="in.imutechz.sam.firebaseinitprovider" tools:node="remove"/>
+    <receiver android:name=".core.Installed" android:exported="false"><intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+    <receiver android:name=".core.Ring" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>
+  </application>
+</manifest>

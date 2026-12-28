@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The only folder other apps may read from, and only the one picture a person shares -->
+<paths><cache-path name="cards" path="cards/"/></paths>

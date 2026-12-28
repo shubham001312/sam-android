@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="music" android:enabled="true" android:icon="@drawable/s_music" android:shortcutShortLabel="@string/music"><intent android:action="android.intent.action.VIEW" android:targetPackage="in.imutechz.sam" android:targetClass="in.imutechz.sam.Start" android:data="https://sam.example.com/#/music"/></shortcut>
+  <shortcut android:shortcutId="shorts" android:enabled="true" android:icon="@drawable/s_shorts" android:shortcutShortLabel="@string/shorts"><intent android:action="android.intent.action.VIEW" android:targetPackage="in.imutechz.sam" android:targetClass="in.imutechz.sam.Start" android:data="https://sam.example.com/#/feed"/></shortcut>
+</shortcuts>
