@@ -18,7 +18,7 @@
 ## Features
 - Stream songs, download them and play offline
 - Plays in the background
-- Listen together in a room, with chat
+- Listen together in a room, at the same second
 - Live radio, podcasts and synced lyrics
 - Short lessons and study help
 - Themes, light and dark
