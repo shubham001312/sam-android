@@ -2,13 +2,14 @@
 
 <img src="screenshots/icon.png" width="96" alt="SAM">
 
-# SAM
+# SAM Music
 
-**Music, live radio, podcasts, lyrics and study, in one Android app.**
+**A free music app for Android. Songs play with the screen off, with no audio ads. Lyrics, live radio, podcasts, offline play, listening together and short lessons.**
 
-### [Get the SAM app →](https://sam.imutechz.in)
+### [Download for Android →](https://github.com/shubham001312/sam-android/releases) · [Website](https://sam.imutechz.in)
 
-[![Stars](https://img.shields.io/github/stars/shubham001312/sam-android?style=for-the-badge&logo=github&label=Star%20SAM&color=5b3fc4)](https://github.com/shubham001312/sam-android/stargazers)
+[![Stars](https://img.shields.io/github/stars/shubham001312/sam-android?style=for-the-badge&logo=github&label=Star%20SAM%20Music&color=5b3fc4)](https://github.com/shubham001312/sam-android/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/shubham001312/sam-android/total?style=for-the-badge&logo=android&logoColor=white&label=Downloads&color=1b7472)](https://github.com/shubham001312/sam-android/releases)
 ![Android](https://img.shields.io/badge/Android-Kotlin-1b7472?style=for-the-badge&logo=android&logoColor=white)
 
 <img src="screenshots/music-light.webp" width="230" alt="Music"> <img src="screenshots/player.webp" width="230" alt="Player"> <img src="screenshots/guide-together.webp" width="230" alt="Listen together"> <img src="screenshots/music-violet.webp" width="230" alt="Themes">
@@ -23,7 +24,7 @@
 - Short lessons and study help
 - Themes, light and dark
 
-If you like SAM, please **star this repository** ⭐. It helps others find it.
+If you like SAM Music, please **star this repository** ⭐. It helps others find it.
 
 ## Build
 You need JDK 17, the Android SDK (compile SDK 36) and Gradle 8.14.
